@@ -1,19 +1,17 @@
-import os
+from pathlib import Path
+from os import environ
 
-LINE = "I'll eat three peas and go to bed, but the moon reads me one more story first — those are my final terms."
+TEXT = "I'll eat three peas and go to bed, but the moon reads me one more story first — those are my final terms."
 
 
-def main() -> None:
-    print(LINE)
-    output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or ("/output" if os.path.isdir("/output") else "")
-    if output_dir:
-        try:
-            os.makedirs(output_dir, exist_ok=True)
-            with open(os.path.join(output_dir, "entry.txt"), "w", encoding="utf-8") as f:
-                f.write(LINE + "\n")
-        except OSError:
-            pass
+def emit() -> str:
+    target = environ.get("MAKEFUN_OUTPUT_DIR", "")
+    if target:
+        folder = Path(target)
+        folder.mkdir(parents=True, exist_ok=True)
+        (folder / "entry.txt").write_text(TEXT + chr(10), encoding="utf-8")
+    return TEXT.strip()
 
 
 if __name__ == "__main__":
-    main()
+    print(emit())
