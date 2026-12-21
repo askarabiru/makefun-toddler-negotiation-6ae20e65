@@ -1,17 +1,16 @@
-from pathlib import Path
-from os import environ
+import os
 
-TEXT = "I'll eat three peas and go to bed, but the moon reads me one more story first — those are my final terms."
+TERMS = "I'll eat three peas and go to bed, but the moon reads me one more story first — those are my final terms."
 
 
-def emit() -> str:
-    target = environ.get("MAKEFUN_OUTPUT_DIR", "")
-    if target:
-        folder = Path(target)
-        folder.mkdir(parents=True, exist_ok=True)
-        (folder / "entry.txt").write_text(TEXT + chr(10), encoding="utf-8")
-    return TEXT.strip()
+def deliver() -> None:
+    print(TERMS.strip())
+    folder = os.getenv("MAKEFUN_OUTPUT_DIR")
+    if folder:
+        os.makedirs(folder, exist_ok=True)
+        with open(os.path.join(folder, "entry.txt"), "w", encoding="utf-8") as handle:
+            handle.write(TERMS + "\n")
 
 
 if __name__ == "__main__":
-    print(emit())
+    deliver()
